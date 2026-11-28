@@ -29,12 +29,13 @@ for ((i = 0; i < ${#B[@]} - 1; i++)); do
   kbps=$(python3 -c "print(min(25000, int($TARGET_MB * 8 * 1000 / $len * 0.97 - 192)))")
   out="$OUT/$NAME-第${n}段.mp4"
   echo "part $n: ${a}s–${b}s (${len}s) → ${kbps} kbps → $out"
-  # 画面：按帧号精确切（select），两遍编码
+  # 画面：先跳到这一段的起点（输入端 -ss，转码时是帧精确的），只解码这一段，取整好 f1 − f0 帧；两遍编码
   f0=$(python3 -c "print(round($a * $FPS))"); f1=$(python3 -c "print(round($b * $FPS))")
-  VF="select='between(n\,$f0\,$((f1 - 1)))',setpts=N/($FPS*TB)"
+  SEEK="-ss $(python3 -c "print(f'{$f0 / $FPS:.6f}')")"
+  VF="setpts=N/($FPS*TB)"
   X264="-c:v libx264 -preset slow -b:v ${kbps}k -maxrate $((kbps * 2))k -bufsize $((kbps * 4))k -profile:v high -pix_fmt yuv420p -r $FPS -g $((FPS * 2)) -x264-params keyint=$((FPS * 2)):min-keyint=$FPS:scenecut=0"
-  ffmpeg -y -loglevel error -i "$SRC" -vf "$VF" -an $X264 -pass 1 -passlogfile "$TMP/p$n" -f mp4 /dev/null
-  ffmpeg -y -loglevel error -i "$SRC" -vf "$VF" -an $X264 -pass 2 -passlogfile "$TMP/p$n" "$TMP/v$n.mp4"
+  ffmpeg -y -loglevel error $SEEK -i "$SRC" -frames:v $((f1 - f0)) -vf "$VF" -an $X264 -pass 1 -passlogfile "$TMP/p$n" -f mp4 /dev/null
+  ffmpeg -y -loglevel error $SEEK -i "$SRC" -frames:v $((f1 - f0)) -vf "$VF" -an $X264 -pass 2 -passlogfile "$TMP/p$n" "$TMP/v$n.mp4"
   # 声音：采样精确地切
   ffmpeg -y -loglevel error -i "$MIX" -af "atrim=start=$a:end=$b,asetpts=N/SR/TB" -c:a aac -b:a 192k "$TMP/a$n.m4a"
   ffmpeg -y -loglevel error -i "$TMP/v$n.mp4" -i "$TMP/a$n.m4a" -map 0:v -map 1:a -c copy -movflags +faststart "$out"

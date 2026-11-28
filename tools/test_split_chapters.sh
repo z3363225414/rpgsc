@@ -16,6 +16,10 @@ for f in "$T"/out/test-第{1,2,3}段.mp4; do
   total=$((total + ${fr#*,})); n=$((n + 1))
 done
 [ "$total" -eq 360 ] || { echo "FAIL: frames $total != 360"; exit 1; }
+# 切点帧精确：第 2 段的第一帧 = 原片第 120 帧、不是第 119 / 121 帧（testsrc2 每帧画面都不同；重新编码过，用 PSNR 比）
+psnr() { ffmpeg -loglevel error -i "$T/out/test-第2段.mp4" -i "$T/full.mp4" -filter_complex "[0:v]trim=start_frame=0:end_frame=1,setpts=PTS-STARTPTS[a];[1:v]trim=start_frame=$1:end_frame=$(($1 + 1)),setpts=PTS-STARTPTS[b];[a][b]psnr=stats_file=-" -f null - 2>/dev/null | sed -n 's/.*psnr_avg:\([0-9.inf]*\).*/\1/p' | head -1; }
+p120=$(psnr 120); p119=$(psnr 119); p121=$(psnr 121)
+echo "psnr 119/120/121: $p119 $p120 $p121"; python3 -c "import sys; f=lambda x: 99 if x=='inf' else float(x); a,b,c=f('$p120'),f('$p119'),f('$p121'); sys.exit(0 if a > b + 3 and a > c + 3 else 1)" || { echo "FAIL: part 2 starts at wrong frame (psnr 119/120/121: $p119 $p120 $p121)"; exit 1; }
 printf "file '%s'\n" "$T"/out/test-第{1,2,3}段.mp4 > "$T/list.txt"
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$T/list.txt" -c copy "$T/joined.mp4"
 j=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$T/joined.mp4")
