@@ -20,8 +20,10 @@
 - [x] 2. 史实查证 → `facts.md`（26 条 + 名单 + 能说 / 不能说；百科类原文被反爬拦住，只用检索摘要的标"中"）
 - [x] 3. 分镜旁白 → `script.json`（8 段 41 句，估计 4:33；`tools/lintscript.py` 0 错误）
 - [x] 4. 配音环境（新环境 mc-video 放行 huggingface 等；Qwen3-TTS + SenseVoice 已下载；O01 冒烟通过）
-- [ ] 5. 配音（多会话）→ 真时间轴
-  进行中：4 个云端会话各配 10 句（批次 1 H01–C02、2 C03–X05、3 X06–U07、4 D01–F04），各自推送 data/tts；O01 本机已配。齐了以后本机跑 `python3 tools/tts.py ep07-rpgmaps` 写时间轴，再 `--audit`。
+- [x] 5. 配音（4 个云端会话）→ 真时间轴 4:08.1（248.13 秒）。回听：中文句字错率基本为 0；英文名另用 `tools/encheck.py`（英文模式）回听。
+  重配过：M06（Herobrine 吞音 → 8 遍重挑，听成 hero brain）、D02（Drehmal → dremo）、C02（两轮，识别仍听成 super host + 系列，判断是弱读和“系”连读）、
+  X02（“三大职业”连续 20 遍被听成“践踏职业”→ 字幕和朗读都改成“三种职业”）。
+- [x] 11（部分）. 音效 170 个、混音 −14.7 LUFS / 峰值 −1.2 dBFS；字体按本期的字裁剪；两张封面；最快转身 195°/秒。
 - [x] 6. 引擎升级：120 帧、泛光、关卡模块 + `tools/leveltest.mjs`（120 帧冒烟：1920×1080、120/1、240 帧，约 1.8 秒 / 帧）
 - [x] 7. 地图大厅 + 开场蒙太奇（五关真实高光）+ 结尾名单（`src/scenes/hub.js`、`finale.js`）
 - [x] 8. 关卡：mansion、ctm
@@ -29,6 +31,8 @@
 - [x] 10. 关卡：undead、drehmal（全部按估计时间轴自检通过；真时间轴到了要再跑 `node tools/leveltest.mjs ep07-rpgmaps` 和抽帧复查）
 - [ ] 11. 合成：音效、配乐、字体、两张封面、全片复查
 - [ ] 12. 120 帧分段渲染（多会话）→ 按章节切 3 段 → 提交 `out/`
+  进行中：12 个云端会话（段 0-1 … 22-23，每段 10 秒 = 1200 帧）看到 "EP07: render-ready" 提交后开渲、每段推送；本机渲段 24（240 秒以后）。
+  全部到齐后本机不带 PARTS 跑一遍 `FPS=120 SEG=10 tools/render_parts.sh ep07-rpgmaps`（跳过已有段 → 拼接 → tools/split_chapters.sh 切 3 段）。
 - [ ] 13. 720p60 预览发用户、`publish.md`、README
 
 ## 环境（新会话要先装好）
