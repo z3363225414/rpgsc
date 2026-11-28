@@ -13,7 +13,7 @@
 
 - [x] 1. 仓库骨架（复制 EP06 工具链，CLAUDE.md、本文件、FEEDBACK、README、定时任务）
   定时任务 trig_01PyYkqgSZPhFzJgk59JPAe9（每 4 小时，绑定本会话；全部完成后删除）
-- [ ] 2. 史实查证 → `facts.md`
+- [x] 2. 史实查证 → `facts.md`（26 条 + 名单 + 能说 / 不能说；百科类原文被反爬拦住，只用检索摘要的标"中"）
 - [ ] 3. 分镜旁白 → `script.json` + `tools/lintscript.py`
 - [ ] 4. 配音环境（等用户放行 huggingface.co）
 - [ ] 5. 配音（多会话）→ 真时间轴
