@@ -18,11 +18,11 @@
 - [x] 4. 配音环境（新环境 mc-video 放行 huggingface 等；Qwen3-TTS + SenseVoice 已下载；O01 冒烟通过）
 - [ ] 5. 配音（多会话）→ 真时间轴
   进行中：4 个云端会话各配 10 句（批次 1 H01–C02、2 C03–X05、3 X06–U07、4 D01–F04），各自推送 data/tts；O01 本机已配。齐了以后本机跑 `python3 tools/tts.py ep07-rpgmaps` 写时间轴，再 `--audit`。
-- [~] 6. 引擎升级：120 帧、泛光、关卡模块 + `tools/leveltest.mjs`
-- [ ] 7. 地图大厅 + 开场蒙太奇 + 结尾名单
-- [~] 8. 关卡：mansion（地图 + 场景已做，按估计时间轴自检通过）、ctm
-- [ ] 9. 关卡：xianshan
-- [ ] 10. 关卡：undead、drehmal（再回头把开场换成真实高光）
+- [x] 6. 引擎升级：120 帧、泛光、关卡模块 + `tools/leveltest.mjs`（120 帧冒烟：1920×1080、120/1、240 帧，约 1.8 秒 / 帧）
+- [x] 7. 地图大厅 + 开场蒙太奇（五关真实高光）+ 结尾名单（`src/scenes/hub.js`、`finale.js`）
+- [x] 8. 关卡：mansion、ctm
+- [x] 9. 关卡：xianshan
+- [x] 10. 关卡：undead、drehmal（全部按估计时间轴自检通过；真时间轴到了要再跑 `node tools/leveltest.mjs ep07-rpgmaps` 和抽帧复查）
 - [ ] 11. 合成：音效、配乐、字体、两张封面、全片复查
 - [ ] 12. 120 帧分段渲染（多会话）→ 按章节切 3 段 → 提交 `out/`
 - [ ] 13. 720p60 预览发用户、`publish.md`、README
