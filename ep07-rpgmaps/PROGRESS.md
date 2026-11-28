@@ -30,13 +30,14 @@
 - [x] 9. 关卡：xianshan
 - [x] 10. 关卡：undead、drehmal（全部按估计时间轴自检通过；真时间轴到了要再跑 `node tools/leveltest.mjs ep07-rpgmaps` 和抽帧复查）
 - [ ] 11. 合成：音效、配乐、字体、两张封面、全片复查
-- [ ] 12. 120 帧分段渲染（多会话）→ 拼接 → 按每一关切 5 段 → 提交 `out/`
+- [x] 12. 120 帧分段渲染（12 个云端会话 + 本机，25 段 / 29776 帧）→ 拼接 → 按每一关切 5 段（77–80 MB）→ 已提交 `out/`（5a506d5），分段已撤
   进行中（2026-11-28 15:56 开渲）：12 个云端会话各渲两段（段 0-1、2-3 … 22-23，每段 10 秒 = 1200 帧），本机渲段 24（240 秒以后）。每段渲完各自推送到 main（提交说明 "ep07-rpgmaps: rendered part N/25"）。
   核对：`git fetch origin && git log --oneline origin/main | grep -c "rendered part"` 要等于 25。缺哪段就在本机补：`COMMIT=1 FPS=120 SEG=10 PARTS=a-b tools/render_parts.sh ep07-rpgmaps`。
   齐了以后：`git pull`，本机 `FPS=120 SEG=10 tools/render_parts.sh ep07-rpgmaps`（跳过已有段 → 拼成 out/parts/full-video.mp4 → tools/split_chapters.sh 切 5 段 → out/ep07-rpgmaps-1080p120-第1…5段.mp4）。
   检查：每段 ≤ 90 MB、120/1、1920×1080；`tools/join_chapters.sh` 拼回后帧数 = 29776（= round(248.133 × 120)）、音画等长。
   提交成片：`git add ep07-rpgmaps/out/*.mp4`，再 `git rm -r --cached ep07-rpgmaps/out/parts` 撤掉分段，提交推送。
-- [ ] 13. 720p60 预览（拆前后两段，VBV 封顶 2 Mbps、Main profile、2 秒关键帧，每段 ~15 MB，不进仓库）发给用户；README 成品表填真实文件名 / 大小 / 时长；关掉定时任务 trig_01PyYkqgSZPhFzJgk59JPAe9。
+- [x] 13. 720p60 预览（前后两段各 16 MB）已发给用户；README 成品表已填；定时任务已删除。等用户看预览的反馈。
+  原计划：720p60 预览（拆前后两段，VBV 封顶 2 Mbps、Main profile、2 秒关键帧，每段 ~15 MB，不进仓库）发给用户；README 成品表填真实文件名 / 大小 / 时长；关掉定时任务 trig_01PyYkqgSZPhFzJgk59JPAe9。
 
 ## 审稿（2026-11-28，最后一轮通读）的处理
 

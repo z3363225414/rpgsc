@@ -5,7 +5,24 @@
 
 ## 成品（全部在 `ep07-rpgmaps/out/`）
 
-**制作中**——做完以后这里列出：分段成片（1080p120，每段 ≤ 90 MB）、封面（16:9、4:3）、字幕。
+| 文件 | 说明 |
+|---|---|
+| `ep07-rpgmaps-1080p120-第1段.mp4` | 0:00–1:01 开场、地图大厅、第一道门 Herobrine's Mansion（79 MB） |
+| `ep07-rpgmaps-1080p120-第2段.mp4` | 1:01–1:42 第二道门 Super Hostile（80 MB） |
+| `ep07-rpgmaps-1080p120-第3段.mp4` | 1:42–2:28 第三道门 盘灵古域（79 MB） |
+| `ep07-rpgmaps-1080p120-第4段.mp4` | 2:28–3:09 第四道门 亡灵战争（80 MB） |
+| `ep07-rpgmaps-1080p120-第5段.mp4` | 3:09–4:08 第五道门 Drehmal、五道门全亮、片尾名单（77 MB） |
+| `cover.png`、`cover-4x3.png` | 封面（16:9、4:3） |
+| `subtitles.srt` | 全片字幕 |
+
+全片 4:08（248.13 秒），1920×1080，**120 帧**，共 29776 帧；每段单独两遍编码、都在 90 MB 以内。
+拼回一整条（画面无损拼接 + 整条原始音轨，接缝没有空白）：
+
+```bash
+tools/join_chapters.sh ep07-rpgmaps/out ep07-rpgmaps-1080p120 ep07-rpgmaps/out/ep07-rpgmaps-1080p120-完整.mp4
+```
+
+发布用的标题、简介、出处、章节、标签：[`ep07-rpgmaps/publish.md`](ep07-rpgmaps/publish.md)；史实核查：[`ep07-rpgmaps/facts.md`](ep07-rpgmaps/facts.md)。
 
 ## 其他文件
 
