@@ -15,7 +15,7 @@ const LEAD = 1.6;
 const sim = () => levelSim(M);
 const SKY = {
   out: () => once('man:out', () => mixPreset('cine_moon', 'cine_night', 0.3)),
-  hall: () => once('man:hall', () => ({ ...mixPreset('cine_room', 'cine_night', 0.35), hemiI: 0.55, exposure: 1.55, fogNear: 20, fogFar: 90 })),
+  hall: () => once('man:hall', () => ({ ...mixPreset('cine_room', 'cine_night', 0.35), hemiI: 0.75, exposure: 1.85, fogNear: 20, fogFar: 90 })),
   deep: () => once('man:deep', () => ({ ...mixPreset('cine_room', 'cine_end', 0.5), hemiI: 0.42, exposure: 1.7, fogNear: 10, fogFar: 60, hemiSky: '#5a70b0' })),
 };
 function skyFor(z, y) {

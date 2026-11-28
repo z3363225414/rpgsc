@@ -111,7 +111,7 @@ export const scene = {
     areaTitle(g, t, L('U01').start - 0.1, L('U02').end + 0.3, '亡灵战争', '第四道门 · UEL 团队 · 线性战斗 RPG 地图', { color: '#c890ff', shadow: 'rgba(160,80,255,0.55)' });
     card(g, t, L('U03').start + 0.3, L('U03').end + 0.4, '亡灵战争 · 剧情（按百科的介绍）', '人类和亡灵开战 · 主角布莱克拿到神器，成了人类的救世主');
     // 命令方块计数：一路跳到 1205（其中一千一百多个放剧情）
-    { const a = env(t, L('U05').start, L('U05').end + 0.8, 0.3, 0.4); if (a > 0) { const n = Math.round(1205 * E.outCubic(clamp((t - L('U05').start - 0.2) / 2.2))), x = 70, y = 170;
+    { const a = env(t, L('U05').start, L('U05').end + 0.8, 0.3, 0.4); if (a > 0) { const n = Math.round(1205 * E.outCubic(clamp((t - L('U05').start - 0.2) / 2.2))), x = 70, y = 360;
       g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(8,10,16,0.72)'; g.fillRect(x - 30, y - 70, 560, 210); g.fillStyle = '#c47a46'; g.fillRect(x - 30, y - 70, 4, 210);
       O.pixelIcon(g, 'tile:cmd', x + 40, y + 20, 80); O.txt(g, String(n), x + 120, y + 52, { size: 96, family: O.FONT.serif, weight: 900, color: '#ffd9a0', shadow: false });
       HUD.mcText(g, '个命令方块 · 一千一百多个是剧情电路', x + 120, y + 112, { size: 24, color: '#ffffff' }); g.restore(); } }
