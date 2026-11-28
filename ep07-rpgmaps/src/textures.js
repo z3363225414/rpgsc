@@ -187,6 +187,7 @@ Object.assign(TILE_DEFS, {
   jade: () => bevel('#3fae7a', '#9fe8c2', '#1f7a4e', (x, y) => ((x * 2 + y) % 9 === 0 ? hex('#6fd6a0') : null)),
   cloud: () => paint(66, noiseOf(P(['#f6f8fc', '#eef2f8', '#ffffff']))),
   red_lacquer: () => paint(67, noiseOf(P(['#a8261e', '#b02a22', '#9a2219']), [[0.05, hex('#d0a030')]])),
+  wool_lime: () => wool('#86cc2a'), wool_light_blue: () => wool('#5fb0e8'), wool_magenta: () => wool('#c055c0'), wool_brown: () => wool('#7a5232'), wool_light_gray: () => wool('#a8a8ac'),
   glow_cyan: () => glow('#7fe8ff'), glow_purple: () => glow('#c080ff'), glow_red: () => glow('#ff5040'), glow_blue: () => glow('#8fb0ff'),
 });
 
