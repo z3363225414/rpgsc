@@ -211,7 +211,7 @@ def synth_qwen(todo, voice):
         jobs = []
         for line, say, _ in todo:
             ins = '，'.join(x for x in (voice.get('instruct', ''), line.get('instruct', '')) if x)
-            for k in range(n):
+            for k in range(max(1, line.get('candidates', n))):          # EP07：单句可以多念几遍（英文名容易念歪的句子）
                 jobs.append({'text': say, 'out': os.path.join(tmp, f"{line['id']}-{k}.wav"), 'take': line.get('take', 0) * 100 + k, 'instruct': ins, 'id': line['id']})
         cfg = {'mode': voice.get('mode', 'custom'), 'model': os.path.join(MODELS, voice.get('model', 'Qwen3-TTS-12Hz-1.7B-CustomVoice')),
                'speaker': voice.get('speaker'), 'instruct': '', 'language': voice.get('language', 'Chinese'),
