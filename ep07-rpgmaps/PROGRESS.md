@@ -36,7 +36,7 @@
   齐了以后：`git pull`，本机 `FPS=120 SEG=10 tools/render_parts.sh ep07-rpgmaps`（跳过已有段 → 拼成 out/parts/full-video.mp4 → tools/split_chapters.sh 切 5 段 → out/ep07-rpgmaps-1080p120-第1…5段.mp4）。
   检查：每段 ≤ 90 MB、120/1、1920×1080；`tools/join_chapters.sh` 拼回后帧数 = 29776（= round(248.133 × 120)）、音画等长。
   提交成片：`git add ep07-rpgmaps/out/*.mp4`，再 `git rm -r --cached ep07-rpgmaps/out/parts` 撤掉分段，提交推送。
-- [x] 13. 720p60 预览（前后两段各 16 MB）已发给用户；README 成品表已填；定时任务已删除。等用户看预览的反馈。
+- [x] 13. 720p60 预览（前后两段各 16 MB）已发给用户；README 成品表已填；定时任务已删除。**用户看完预览："没什么问题"——EP07 定稿。**
   原计划：720p60 预览（拆前后两段，VBV 封顶 2 Mbps、Main profile、2 秒关键帧，每段 ~15 MB，不进仓库）发给用户；README 成品表填真实文件名 / 大小 / 时长；关掉定时任务 trig_01PyYkqgSZPhFzJgk59JPAe9。
 
 ## 审稿（2026-11-28，最后一轮通读）的处理
