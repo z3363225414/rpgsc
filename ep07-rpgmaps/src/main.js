@@ -1,7 +1,7 @@
 // 主循环：3D 舞台渲染 → 2D 合成（调色、叠加层、转场、宽银幕黑边、字幕）。
 import { W, H, TL, prog } from './util.js';
 import { buildAtlas } from './textures.js';
-import { createRenderer } from './world.js';
+import { createRenderer, renderBloom } from './world.js';
 import * as O from './overlay.js';
 import { SCENES } from './scenes.js';
 
@@ -137,10 +137,14 @@ function compose(sc, s, t, whip = 0, dir = 1) {
   renderer.toneMappingExposure = stage.exposure;
   // 有完整黑边时只光栅化中间那一条（软件渲染，能省下约四分之一的时间）
   const band = barsOf(sc, t) >= BAR - 0.5;
+  const bl = sc.bloom ? sc.bloom(t) : null;
   renderer.setScissorTest(false);
-  if (band) { renderer.clear(); renderer.setScissor(0, BAR, W, H - 2 * BAR); renderer.setScissorTest(true); }
-  renderer.render(stage.scene, stage.camera);
-  renderer.setScissorTest(false);
+  if (bl) renderBloom(stage, bl);
+  else {
+    if (band) { renderer.clear(); renderer.setScissor(0, BAR, W, H - 2 * BAR); renderer.setScissorTest(true); }
+    renderer.render(stage.scene, stage.camera);
+    renderer.setScissorTest(false);
+  }
   const src = renderer.domElement;
   g.imageSmoothingEnabled = true;
   const f = `${sc.film === false ? '' : LOOK} ${(sc.look && sc.look(t)) || ''}`.trim();

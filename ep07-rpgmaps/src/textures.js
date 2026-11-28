@@ -172,6 +172,24 @@ const TILE_DEFS = {
   glow_white: () => glow('#fff4d0'), glow_gold: () => glow('#ffd36a'), stone_dark: () => stone(34, ['#5b5b60', '#636369', '#55555a']),
 };
 for (const [name, c] of Object.entries(TEAM_HEX)) TILE_DEFS['wool_' + name] = () => wool(c);
+// ---- EP07 新方块（全部是原创的像素画，只取大意）
+Object.assign(TILE_DEFS, {
+  // 书架：上下两条木板，中间两排书脊
+  bookshelf: () => paint(60, (x, y, r) => (y < 2 || y > 13 || y === 7 || y === 8 ? mul(hex('#a98352'), 0.9 + r() * 0.1) : x % 3 === 2 ? mul(hex('#3a2816'), 1) : mul(pick(r, P(['#8a2a2a', '#2a4a8a', '#2a6a3a', '#7a5a2a', '#5a2a6a'])), 0.85 + r() * 0.2))),
+  mossy_cobble: () => paint(61, noiseOf(P(['#6f6f70', '#7a7a7c', '#626264']), [[0.28, hex('#4f7a3a')], [0.1, hex('#3e6a2e')]])),
+  // 刷怪笼：深色铁栏 + 透出里面的火光
+  spawner: () => paint(62, (x, y, r) => (x % 4 === 0 || y % 4 === 0 ? mul(hex('#2a2f3a'), 0.9 + r() * 0.2) : r() < 0.25 ? hex('#ff7020') : [0, 0, 0, 0])),
+  netherrack: () => paint(63, noiseOf(P(['#6e2a2a', '#7a3030', '#5e2424', '#843636']), [[0.08, hex('#a04848')]])),
+  blackstone: () => paint(64, noiseOf(P(['#2a2630', '#302b36', '#24212a']), [[0.06, hex('#4a4250')]])),
+  quartz: () => bevel('#ece6dc', '#fbf8f2', '#cfc6b8', (x, y) => ((x === 2 || x === 13) && y > 1 && y < 14 ? hex('#ddd4c6') : null)),
+  quartz_gold: () => bevel('#ece6dc', '#fbf8f2', '#cfc6b8', (x, y) => (y === 3 || y === 12 ? hex('#d8b040') : null)),
+  bone: () => paint(65, (x, y, r) => mul(hex((x + y) % 5 === 0 ? '#cfc7b0' : '#e6dfca'), 0.94 + r() * 0.08)),
+  jade: () => bevel('#3fae7a', '#9fe8c2', '#1f7a4e', (x, y) => ((x * 2 + y) % 9 === 0 ? hex('#6fd6a0') : null)),
+  cloud: () => paint(66, noiseOf(P(['#f6f8fc', '#eef2f8', '#ffffff']))),
+  red_lacquer: () => paint(67, noiseOf(P(['#a8261e', '#b02a22', '#9a2219']), [[0.05, hex('#d0a030')]])),
+  glow_cyan: () => glow('#7fe8ff'), glow_purple: () => glow('#c080ff'), glow_red: () => glow('#ff5040'), glow_blue: () => glow('#8fb0ff'),
+});
+
 
 // 方块类型 → 各面使用的贴图
 const BLOCKS = {
@@ -182,8 +200,8 @@ const BLOCKS = {
   farmland: { top: 'farmland_top', side: 'dirt', bottom: 'dirt' },
 };
 export function blockFaces(type) { return BLOCKS[type] || { top: type, side: type, bottom: type }; }
-export const CUTOUT = new Set(['leaves', 'glass', 'wheat', 'cherry', 'wheat_block']);
-export const EMISSIVE = new Set(['lantern', 'glow_white', 'glow_gold', 'lava']);
+export const CUTOUT = new Set(['leaves', 'glass', 'wheat', 'cherry', 'wheat_block', 'spawner']);
+export const EMISSIVE = new Set(['lantern', 'glow_white', 'glow_gold', 'lava', 'glow_cyan', 'glow_purple', 'glow_red', 'glow_blue']);
 
 // ---------------------------------------------------------------- 图集
 export const TILE_INDEX = {};

@@ -85,8 +85,9 @@ try {
     const dir = path.join(out, 'sheet');
     fs.rmSync(dir, { recursive: true, force: true });
     fs.mkdirSync(dir, { recursive: true });
+    const s0 = Number(opt('from', 0)), s1 = Number(opt('to', tl.duration));   // EP07：--from/--to 只在这一段里均匀抽帧
     for (let i = 0; i < n; i++) {
-      const t = (i + 0.5) / n * tl.duration;
+      const t = s0 + (i + 0.5) / n * (s1 - s0);
       fs.writeFileSync(path.join(dir, `${String(i).padStart(3, '0')}.jpg`), Buffer.from(await grab(page, t, 'image/jpeg', 0.85), 'base64'));
     }
     const cols = 6;
@@ -95,13 +96,20 @@ try {
   } else if (mode === 'probe') {
     // 量镜头：每 1/30 秒取一次位置和朝向，列出转头、移动最快的地方（看有没有不像真人的急转）
     const page = await openPage(browser, port);
-    const rows = await page.evaluate(d => { const out = []; for (let t = 0; t < d; t += 1 / 30) out.push([t, ...window.__camProbe(t)]); return out; }, tl.duration);
+    // EP07：按 120 帧采样（成片的帧率），另外报角加速度（120 帧下忽快忽慢的转头最显眼）
+    const HZ = 120;
+    const rows = await page.evaluate(([d, hz]) => { const out = []; for (let t = 0; t < d; t += 1 / hz) out.push([t, ...window.__camProbe(t)]); return out; }, [tl.duration, HZ]);
     const sp = [];
     for (let i = 1; i < rows.length; i++) {
       const [t, x, y, z, yw, pt] = rows[i], [, x0, y0, z0, yw0, pt0] = rows[i - 1];
       let dy = yw - yw0; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
-      sp.push({ t: t.toFixed(2), turn: Math.round(Math.hypot(dy, pt - pt0) * 30 * 180 / Math.PI), move: +(Math.hypot(x - x0, z - z0) * 30).toFixed(1) });
+      const jump = Math.hypot(x - x0, z - z0) * HZ > 30;          // 换场景 / 传送，不算
+      sp.push({ t: +t.toFixed(3), turn: jump ? 0 : Math.hypot(dy, pt - pt0) * HZ * 180 / Math.PI, move: jump ? 0 : +(Math.hypot(x - x0, z - z0) * HZ).toFixed(1) });
     }
+    const acc = [];
+    for (let i = 2; i < sp.length; i++) if (sp[i].turn && sp[i - 1].turn) acc.push({ t: sp[i].t.toFixed(2), a: Math.round((sp[i].turn - sp[i - 1].turn) * HZ) });
+    for (const r of sp) r.turn = Math.round(r.turn);
+    console.log('max angular accel (deg/s^2):', acc.slice().sort((a, b) => Math.abs(b.a) - Math.abs(a.a)).slice(0, 6).map(r => `${r.t}s ${r.a}`).join(', '));
     console.log('fastest turns (deg/s):', sp.slice().sort((a, b) => b.turn - a.turn).slice(0, 8).map(r => `${r.t}s ${r.turn}`).join(', '));
     console.log('fastest moves (blocks/s):', sp.slice().sort((a, b) => b.move - a.move).slice(0, 8).map(r => `${r.t}s ${r.move}`).join(', '));
   } else if (mode === 'cues') {

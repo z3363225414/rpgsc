@@ -12,8 +12,40 @@ function box(parent, w, h, d, x, y, z, mat, rx = 0, ry = 0, rz = 0) { const m = 
 // 头上加东西：head 是 pivot（脖子），头的方块中心在 pivot 上方 4 像素；脸朝 +z
 function eyes(P, color, y = 4.6, sep = 1.6) { const g = glowMat(color); box(P.head, 1.2, 0.9, 0.3, -sep, y, 4.05, g); box(P.head, 1.2, 0.9, 0.3, sep, y, 4.05, g); }
 
+// EP07：洞穴蜘蛛（低矮的身子、八条腿、四只红眼睛）。骨架和玩家一样有 head / body / armR / armL / legR / legL，poseAgent 直接能用：
+//   左右各四条腿分别挂在 legL / legR 的枢轴上，走路时跟着摆；armR / armL 是空的。
+function makeSpider() {
+  const mat = new THREE.MeshLambertMaterial({ color: '#ffffff' }), dark = '#2a2228';
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const piv = (x, y, z) => { const p = new THREE.Group(); p.position.set(x * PX, y * PX, z * PX); body.add(p); return p; };
+  const tint = c => { const m = mat.clone(); m.color.set(c); return m; };
+  const shared = tint(dark);
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(10 * PX, 8 * PX, 12 * PX), shared); torso.position.set(0, 9 * PX, -6 * PX); torso.castShadow = true; body.add(torso);
+  const neck = new THREE.Mesh(new THREE.BoxGeometry(6 * PX, 6 * PX, 6 * PX), shared); neck.position.set(0, 9 * PX, 3 * PX); body.add(neck);
+  const head = piv(0, 9, 6); const hm = new THREE.Mesh(new THREE.BoxGeometry(8 * PX, 8 * PX, 8 * PX), shared); hm.position.set(0, 0, 4 * PX); hm.castShadow = true; head.add(hm);
+  const eye = glowMat('#ff2020');
+  for (const [x, y] of [[-2.2, 1.2], [2.2, 1.2], [-1.2, -0.6], [1.2, -0.6]]) { const e = new THREE.Mesh(new THREE.BoxGeometry(1.2 * PX, 1 * PX, 0.3 * PX), eye); e.position.set(x * PX, y * PX, 8.1 * PX); head.add(e); }
+  const legR = piv(-4, 9, 0), legL = piv(4, 9, 0);
+  for (const [pv, s] of [[legR, -1], [legL, 1]]) for (let k = 0; k < 4; k++) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(14 * PX, 2 * PX, 2 * PX), shared); leg.castShadow = true;
+    const z = (k - 1.5) * 3.2; leg.position.set(s * 6 * PX, -2 * PX, z * PX); leg.rotation.set(0, (k - 1.5) * -0.35 * s, -0.55 * s); pv.add(leg);
+  }
+  const armR = piv(0, 0, 0), armL = piv(0, 0, 0);
+  root.scale.setScalar(1.1);
+  return { group: root, head, body, armR, armL, legR, legL, material: shared, hold() {}, pose() { return this; } };
+}
+
 export function makeMob(kind) {
   let P;
+  if (kind === 'spider') { P = makeSpider(); P.base = '#2a2228'; P.s0 = P.group.scale.x; return P; }
+  if (kind === 'whiteeye') {
+    // EP07：大宅之主——深色衣服的人形，一双发白光的眼睛，周围一圈暗影（原创造型）
+    P = makePlayer({ skin: { skin: '#b89a7a', hair: '#3a2614', eye: '#ffffff', shirt: '#2a5a8a', pants: '#2a2a5a', shoes: '#1a1a1a', seed: 40 } });
+    eyes(P, '#ffffff', 4.2, 1.8);
+    P.hold(itemMesh('sword', 'sword_dark', 0.9));
+    P.group.scale.setScalar(1.35);
+    P.base = '#ffffff'; P.s0 = P.group.scale.x; return P;
+  }
   if (kind === 'zombie') {
     P = makePlayer({ skin: { skin: '#5f9a4a', hair: '#3c6a2c', eye: '#101010', shirt: '#2f8f8f', pants: '#3a3896', shoes: '#3a3a3a', seed: 31 } });
   } else if (kind === 'skeleton') {

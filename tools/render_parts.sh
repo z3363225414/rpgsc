@@ -10,8 +10,8 @@
 set -euo pipefail
 EP=${1:?usage: tools/render_parts.sh <episode-dir>}
 cd "$(dirname "$0")/.."
-SEG=${SEG:-20}
-FPS=${FPS:-30}          # FPS=60：第一人称的画面转视角更顺（渲染时间翻倍）
+SEG=${SEG:-10}         # EP07：120 帧下每段 10 秒（1200 帧）
+FPS=${FPS:-120}         # EP07：1080p 120 帧
 DUR=$(python3 -c "import json; print(json.load(open('$EP/data/timeline.json'))['duration'])")
 N=$(python3 -c "import math; print(math.ceil($DUR / $SEG))")
 mkdir -p "$EP/out/parts"

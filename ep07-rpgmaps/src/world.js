@@ -2,6 +2,10 @@
 import * as THREE from 'three';
 import { W, H, rng, hash2, hash3, lerp, clamp } from './util.js';
 import { Voxels, buildVoxelMesh } from './voxel.js';
+import { EffectComposer } from '../vendor/three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from '../vendor/three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from '../vendor/three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from '../vendor/three/addons/postprocessing/OutputPass.js';
 
 export let renderer = null;
 export function createRenderer() {
@@ -14,6 +18,23 @@ export function createRenderer() {
   renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   return renderer;
+}
+
+// EP07：泛光（UnrealBloomPass）。发光的方块、粒子、剑弧这些超过阈值的亮部会往外晕开。
+// 默认 { strength: 0.55, radius: 0.4, threshold: 0.82 }；场景每帧可以调（sc.bloom(t) 返回参数，返回 null 就不开）。
+let composer = null, rpass = null, bloomPass = null;
+export const BLOOM = { strength: 0.55, radius: 0.4, threshold: 0.82 };
+export function renderBloom(stage, o = {}) {
+  if (!composer) {
+    composer = new EffectComposer(renderer);
+    composer.setPixelRatio(1); composer.setSize(W, H);
+    rpass = new RenderPass(stage.scene, stage.camera); composer.addPass(rpass);
+    bloomPass = new UnrealBloomPass(new THREE.Vector2(W, H), BLOOM.strength, BLOOM.radius, BLOOM.threshold); composer.addPass(bloomPass);
+    composer.addPass(new OutputPass());
+  }
+  rpass.scene = stage.scene; rpass.camera = stage.camera;
+  bloomPass.strength = o.strength ?? BLOOM.strength; bloomPass.radius = o.radius ?? BLOOM.radius; bloomPass.threshold = o.threshold ?? BLOOM.threshold;
+  composer.render();
 }
 
 // ---------------------------------------------------------------- 光照预设
