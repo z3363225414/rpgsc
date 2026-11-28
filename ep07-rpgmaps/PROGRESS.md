@@ -14,8 +14,8 @@
 - [x] 1. 仓库骨架（复制 EP06 工具链，CLAUDE.md、本文件、FEEDBACK、README、定时任务）
   定时任务 trig_01PyYkqgSZPhFzJgk59JPAe9（每 4 小时，绑定本会话；全部完成后删除）
 - [x] 2. 史实查证 → `facts.md`（26 条 + 名单 + 能说 / 不能说；百科类原文被反爬拦住，只用检索摘要的标"中"）
-- [x] 3. 分镜旁白 → `script.json`（8 段 41 句，估计 4:39；`tools/lintscript.py` 0 错误）
-- [ ] 4. 配音环境（等用户放行 huggingface.co）
+- [x] 3. 分镜旁白 → `script.json`（8 段 41 句，估计 4:33；`tools/lintscript.py` 0 错误）
+- [x] 4. 配音环境（新环境 mc-video 放行 huggingface 等；Qwen3-TTS + SenseVoice 已下载；O01 冒烟通过）
 - [ ] 5. 配音（多会话）→ 真时间轴
 - [ ] 6. 引擎升级：120 帧、泛光、关卡模块 + `tools/leveltest.mjs`
 - [ ] 7. 地图大厅 + 开场蒙太奇 + 结尾名单
