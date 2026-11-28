@@ -30,10 +30,22 @@
 - [x] 9. 关卡：xianshan
 - [x] 10. 关卡：undead、drehmal（全部按估计时间轴自检通过；真时间轴到了要再跑 `node tools/leveltest.mjs ep07-rpgmaps` 和抽帧复查）
 - [ ] 11. 合成：音效、配乐、字体、两张封面、全片复查
-- [ ] 12. 120 帧分段渲染（多会话）→ 按章节切 3 段 → 提交 `out/`
-  进行中：12 个云端会话（段 0-1 … 22-23，每段 10 秒 = 1200 帧）看到 "EP07: render-ready" 提交后开渲、每段推送；本机渲段 24（240 秒以后）。
-  全部到齐后本机不带 PARTS 跑一遍 `FPS=120 SEG=10 tools/render_parts.sh ep07-rpgmaps`（跳过已有段 → 拼接 → tools/split_chapters.sh 切 3 段）。
-- [ ] 13. 720p60 预览发用户、`publish.md`、README
+- [ ] 12. 120 帧分段渲染（多会话）→ 拼接 → 按每一关切 5 段 → 提交 `out/`
+  进行中（2026-11-28 15:56 开渲）：12 个云端会话各渲两段（段 0-1、2-3 … 22-23，每段 10 秒 = 1200 帧），本机渲段 24（240 秒以后）。每段渲完各自推送到 main（提交说明 "ep07-rpgmaps: rendered part N/25"）。
+  核对：`git fetch origin && git log --oneline origin/main | grep -c "rendered part"` 要等于 25。缺哪段就在本机补：`COMMIT=1 FPS=120 SEG=10 PARTS=a-b tools/render_parts.sh ep07-rpgmaps`。
+  齐了以后：`git pull`，本机 `FPS=120 SEG=10 tools/render_parts.sh ep07-rpgmaps`（跳过已有段 → 拼成 out/parts/full-video.mp4 → tools/split_chapters.sh 切 5 段 → out/ep07-rpgmaps-1080p120-第1…5段.mp4）。
+  检查：每段 ≤ 90 MB、120/1、1920×1080；`tools/join_chapters.sh` 拼回后帧数 = 29776（= round(248.133 × 120)）、音画等长。
+  提交成片：`git add ep07-rpgmaps/out/*.mp4`，再 `git rm -r --cached ep07-rpgmaps/out/parts` 撤掉分段，提交推送。
+- [ ] 13. 720p60 预览（拆前后两段，VBV 封顶 2 Mbps、Main profile、2 秒关键帧，每段 ~15 MB，不进仓库）发给用户；README 成品表填真实文件名 / 大小 / 时长；关掉定时任务 trig_01PyYkqgSZPhFzJgk59JPAe9。
+
+## 审稿（2026-11-28，最后一轮通读）的处理
+
+- 已修：拼回整条的方法（各段音频各自编码，直接 concat 接缝有约 20 毫秒空白 → `tools/join_chapters.sh` 画面无损拼 + 整条原始音轨，测试里加了音画等长、无空白的检查）。
+- 已改：章节切成 5 段（码率 11–17 Mbps，原来 3 段最低 6.45 Mbps）。
+- 待做（不影响画面）：`render.mjs probe` 角加速度改用带方向的 Δyaw/Δpitch、`__camProbe` 改读实际渲染的相机（过场、飞越、转场镜头也量进去）。
+- 待用户定：C02 的 "Super Hostile" 识别只听出 "super host"（可能吞了 -ile）。审稿建议加 say_qwen 让英文名挨着标点（"Vechs 的 Super Hostile，这个系列：…"）。
+  但改了 C02 会改变这句时长，62 秒以后全部重渲——先让用户看预览，确认需要再改（可以只换音轨的做法：新的一遍不长于原来那遍时，补静音保持时间轴不变，只重新混音）。
+- 记录：响度用 ebur128 peak=true 测（真峰值 −1.2，ffmpeg 输出单位写的是 dBFS）。
 
 ## 环境（新会话要先装好）
 

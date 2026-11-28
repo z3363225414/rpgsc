@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 把拼好的 120 帧全片按章节切成几段（每段 ≤ TARGET_MB，默认 85 MB），和封面放在同一个 out/ 里：
 #   tools/split_chapters.sh ep07-rpgmaps
-# 默认在第二关（ctm）、第四关（undead）开始的地方切：开场 + 大厅 + 第一关 / 第二、三关 / 第四、五关 + 结尾。切点是场景之间的硬切（一关开头的白闪），切开以后看不出来。
-# 每段单独两遍编码（码率 = TARGET_MB × 8 ÷ 段长，封顶 VBV），参数一致，所以 ffmpeg -f concat -c copy 能无损拼回一整条。
+# 默认在每一关开始的地方切（见下面 CUTS）。切点是场景之间的硬切（一关开头的白闪），切开以后看不出来。
+# 每段单独两遍编码（码率 = TARGET_MB × 8 ÷ 段长，封顶 25 Mbps），参数一致；拼回一整条用 tools/join_chapters.sh（画面无损拼接 + 整条原始音轨）。
 # 音频从全片的 mix.m4a 按同样的时间切（先解码再编码，按采样精确切）。
 # 测试：tools/test_split_chapters.sh
 #   可覆盖：SRC（全片画面，默认 out/parts/full-video.mp4）、MIX、OUT、NAME、CUTS（切点秒数，空格分开）、DUR、TARGET_MB、FPS
@@ -16,7 +16,8 @@ OUT=${OUT:-$EP/out}
 NAME=${NAME:-$EP-1080p120}
 TARGET_MB=${TARGET_MB:-85}
 DUR=${DUR:-$(python3 -c "import json; print(json.load(open('$EP/data/timeline.json'))['duration'])")}
-CUTS=${CUTS:-$(python3 -c "import json; t=json.load(open('$EP/data/timeline.json')); S={s['id']: s['start'] for s in t['scenes']}; print(S['ctm'], S['undead'])")}
+# EP07 审稿后：每一关开头切一刀（5 段：开场+大厅+第一关 / 第二关 / 第三关 / 第四关 / 第五关+结尾），每段 40–62 秒，码率 11–17 Mbps，比 3 段（最低 6.45 Mbps）清楚得多
+CUTS=${CUTS:-$(python3 -c "import json; t=json.load(open('$EP/data/timeline.json')); S={s['id']: s['start'] for s in t['scenes']}; print(S['ctm'], S['xianshan'], S['undead'], S['drehmal'])")}
 mkdir -p "$OUT"
 # 切点对齐到帧
 read -r -a C <<< "$CUTS"
@@ -25,7 +26,7 @@ TMP=$(mktemp -d)
 for ((i = 0; i < ${#B[@]} - 1; i++)); do
   a=${B[$i]}; b=${B[$((i + 1))]}; n=$((i + 1))
   len=$(python3 -c "print($b - $a)")
-  kbps=$(python3 -c "print(int($TARGET_MB * 8 * 1000 / $len * 0.97 - 192))")
+  kbps=$(python3 -c "print(min(25000, int($TARGET_MB * 8 * 1000 / $len * 0.97 - 192)))")
   out="$OUT/$NAME-第${n}段.mp4"
   echo "part $n: ${a}s–${b}s (${len}s) → ${kbps} kbps → $out"
   # 画面：按帧号精确切（select），两遍编码

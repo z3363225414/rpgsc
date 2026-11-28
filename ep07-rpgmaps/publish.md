@@ -43,8 +43,8 @@ Drehmal（12 公里 × 12 公里的一整座岛、25 种以上自定义生物群
 
 ## 分段说明
 
-成片按章节切成 3 段（每段 ≤ 90 MB，GitHub 单文件上限）。要上传一整条，用下面的命令无损拼回（不重新编码）：
+成片按每一关切成 5 段（每段 ≤ 90 MB，GitHub 单文件上限），和封面一起在 `ep07-rpgmaps/out/`。要上传一整条，用下面的命令拼回（画面无损拼接，声音用整条原始音轨，接缝处没有空白、音画不偏）：
 
 ```bash
-cd ep07-rpgmaps/out && printf "file '%s'\n" ep07-rpgmaps-1080p120-第1段.mp4 ep07-rpgmaps-1080p120-第2段.mp4 ep07-rpgmaps-1080p120-第3段.mp4 > list.txt && ffmpeg -f concat -safe 0 -i list.txt -c copy ep07-rpgmaps-1080p120-完整.mp4
+tools/join_chapters.sh ep07-rpgmaps/out ep07-rpgmaps-1080p120 ep07-rpgmaps/out/ep07-rpgmaps-1080p120-完整.mp4
 ```

@@ -20,5 +20,11 @@ printf "file '%s'\n" "$T"/out/test-第{1,2,3}段.mp4 > "$T/list.txt"
 ffmpeg -y -loglevel error -f concat -safe 0 -i "$T/list.txt" -c copy "$T/joined.mp4"
 j=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames -of csv=p=0 "$T/joined.mp4")
 [ "$j" -eq 360 ] || { echo "FAIL: joined frames $j != 360"; exit 1; }
+# 用户拼成一整条的方式（tools/join_chapters.sh）：画面无损拼接 + 原始整条音轨，音频长度要和画面一样、不能有空白
+MIX="$T/mix.m4a" tools/join_chapters.sh "$T/out" test "$T/full-joined.mp4" > /dev/null 2>&1 || { echo "FAIL: join_chapters exited non-zero"; exit 1; }
+vd=$(ffprobe -v error -select_streams v:0 -show_entries stream=duration -of csv=p=0 "$T/full-joined.mp4"); ad=$(ffprobe -v error -select_streams a:0 -show_entries stream=duration -of csv=p=0 "$T/full-joined.mp4")
+python3 -c "import sys; v,a=$vd,$ad; sys.exit(0 if abs(v-a) < 0.03 else 1)" || { echo "FAIL: joined audio $ad vs video $vd"; exit 1; }
+gaps=$(ffmpeg -i "$T/full-joined.mp4" -af silencedetect=noise=-50dB:d=0.01 -f null - 2>&1 | grep -c "silence_start" || true)
+[ "$gaps" -eq 0 ] || { echo "FAIL: $gaps silent gaps in joined audio"; exit 1; }
 rm -rf "$T"
-echo "OK ($n parts, $total frames, concat $j)"
+echo "OK ($n parts, $total frames, concat $j, joined audio $ad s / video $vd s, no gaps)"
