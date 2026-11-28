@@ -1,0 +1,867 @@
+[
+ {
+  "t": 0,
+  "sfx": "score",
+  "name": "soft",
+  "scene": "open"
+ },
+ {
+  "t": 0.2,
+  "sfx": "riser",
+  "scene": "open"
+ },
+ {
+  "t": 0.7,
+  "sfx": "whoosh",
+  "scene": "open"
+ },
+ {
+  "t": 2.2,
+  "sfx": "whoosh",
+  "scene": "open"
+ },
+ {
+  "t": 3.7,
+  "sfx": "whoosh",
+  "scene": "open"
+ },
+ {
+  "t": 5.2,
+  "sfx": "whoosh",
+  "scene": "open"
+ },
+ {
+  "t": 6.7,
+  "sfx": "whoosh",
+  "scene": "open"
+ },
+ {
+  "t": 8.2,
+  "sfx": "braam",
+  "scene": "open"
+ },
+ {
+  "t": 24.650000000000002,
+  "sfx": "whoosh",
+  "scene": "mansion"
+ },
+ {
+  "t": 25.95,
+  "sfx": "boom",
+  "scene": "mansion"
+ },
+ {
+  "t": 26.150000000000002,
+  "sfx": "shatter",
+  "scene": "mansion"
+ },
+ {
+  "t": 26.150000000000002,
+  "sfx": "score",
+  "name": "soft",
+  "scene": "mansion"
+ },
+ {
+  "t": 26.464399999999998,
+  "sfx": "boom",
+  "scene": "mansion"
+ },
+ {
+  "t": 30.122,
+  "sfx": "boom",
+  "scene": "mansion"
+ },
+ {
+  "t": 34.363,
+  "sfx": "click",
+  "scene": "mansion"
+ },
+ {
+  "t": 38.183,
+  "sfx": "place",
+  "scene": "mansion"
+ },
+ {
+  "t": 40.833333333333336,
+  "sfx": "click",
+  "scene": "mansion"
+ },
+ {
+  "t": 41.78333333333333,
+  "sfx": "chest",
+  "scene": "mansion"
+ },
+ {
+  "t": 42.63333333333333,
+  "sfx": "equip",
+  "scene": "mansion"
+ },
+ {
+  "t": 43.925,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "mansion"
+ },
+ {
+  "t": 47.525,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 48.025,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 48.225,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 48.525,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 49.125,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 49.445,
+  "sfx": "pop",
+  "scene": "mansion"
+ },
+ {
+  "t": 49.675,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 50.175,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 51.074999999999996,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 51.095,
+  "sfx": "pop",
+  "scene": "mansion"
+ },
+ {
+  "t": 51.474999999999994,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 51.62499999999999,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 51.928,
+  "sfx": "riser",
+  "scene": "mansion"
+ },
+ {
+  "t": 52.175,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 52.327999999999996,
+  "sfx": "braam",
+  "scene": "mansion"
+ },
+ {
+  "t": 53.095,
+  "sfx": "pop",
+  "scene": "mansion"
+ },
+ {
+  "t": 54.775,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 55.074999999999996,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 55.275,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 55.824999999999996,
+  "sfx": "hit",
+  "scene": "mansion"
+ },
+ {
+  "t": 55.845,
+  "sfx": "boom",
+  "scene": "mansion"
+ },
+ {
+  "t": 56.345,
+  "sfx": "score",
+  "name": "light",
+  "scene": "mansion"
+ },
+ {
+  "t": 56.445,
+  "sfx": "ding",
+  "scene": "mansion"
+ },
+ {
+  "t": 56.745,
+  "sfx": "confetti",
+  "scene": "mansion"
+ },
+ {
+  "t": 62.499,
+  "sfx": "whoosh",
+  "scene": "ctm"
+ },
+ {
+  "t": 63.999,
+  "sfx": "shatter",
+  "scene": "ctm"
+ },
+ {
+  "t": 63.999,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "ctm"
+ },
+ {
+  "t": 79.175,
+  "sfx": "break",
+  "scene": "ctm"
+ },
+ {
+  "t": 79.775,
+  "sfx": "break",
+  "scene": "ctm"
+ },
+ {
+  "t": 81.135,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 81.685,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 81.935,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 82.235,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 82.835,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 83.155,
+  "sfx": "pop",
+  "scene": "ctm"
+ },
+ {
+  "t": 83.38499999999999,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 83.70200000000001,
+  "sfx": "break",
+  "scene": "ctm"
+ },
+ {
+  "t": 83.88499999999999,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 84.38499999999999,
+  "sfx": "whoosh",
+  "scene": "ctm"
+ },
+ {
+  "t": 84.80499999999999,
+  "sfx": "pop",
+  "scene": "ctm"
+ },
+ {
+  "t": 85.485,
+  "sfx": "whoosh",
+  "scene": "ctm"
+ },
+ {
+  "t": 85.785,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 86.285,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 86.835,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 87.26499999999999,
+  "sfx": "whoosh",
+  "scene": "ctm"
+ },
+ {
+  "t": 87.38499999999999,
+  "sfx": "hit",
+  "scene": "ctm"
+ },
+ {
+  "t": 87.38499999999999,
+  "sfx": "boom",
+  "scene": "ctm"
+ },
+ {
+  "t": 88.30499999999999,
+  "sfx": "pop",
+  "scene": "ctm"
+ },
+ {
+  "t": 90.93333333333334,
+  "sfx": "equip",
+  "scene": "ctm"
+ },
+ {
+  "t": 92.43333333333334,
+  "sfx": "riser",
+  "scene": "ctm"
+ },
+ {
+  "t": 94.608,
+  "sfx": "place",
+  "scene": "ctm"
+ },
+ {
+  "t": 94.608,
+  "sfx": "score",
+  "name": "sparkle",
+  "scene": "ctm"
+ },
+ {
+  "t": 94.658,
+  "sfx": "boom",
+  "scene": "ctm"
+ },
+ {
+  "t": 94.708,
+  "sfx": "confetti",
+  "scene": "ctm"
+ },
+ {
+  "t": 95.108,
+  "sfx": "ding",
+  "scene": "ctm"
+ },
+ {
+  "t": 103.16399999999999,
+  "sfx": "whoosh",
+  "scene": "xianshan"
+ },
+ {
+  "t": 104.66399999999999,
+  "sfx": "shatter",
+  "scene": "xianshan"
+ },
+ {
+  "t": 104.66399999999999,
+  "sfx": "score",
+  "name": "melody",
+  "scene": "xianshan"
+ },
+ {
+  "t": 107.282,
+  "sfx": "click",
+  "scene": "xianshan"
+ },
+ {
+  "t": 117.70100000000001,
+  "sfx": "click",
+  "scene": "xianshan"
+ },
+ {
+  "t": 122.961,
+  "sfx": "rise",
+  "scene": "xianshan"
+ },
+ {
+  "t": 123.06099999999999,
+  "sfx": "whoosh",
+  "scene": "xianshan"
+ },
+ {
+  "t": 124.739,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 125.239,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 125.339,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 125.68900000000001,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 126.18900000000001,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 126.60900000000001,
+  "sfx": "pop",
+  "scene": "xianshan"
+ },
+ {
+  "t": 126.68900000000001,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 126.72300000000001,
+  "sfx": "ding",
+  "scene": "xianshan"
+ },
+ {
+  "t": 127.13900000000001,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 128.059,
+  "sfx": "pop",
+  "scene": "xianshan"
+ },
+ {
+  "t": 128.163,
+  "sfx": "ding",
+  "scene": "xianshan"
+ },
+ {
+  "t": 129.78300000000002,
+  "sfx": "ding",
+  "scene": "xianshan"
+ },
+ {
+  "t": 131.34300000000002,
+  "sfx": "ding",
+  "scene": "xianshan"
+ },
+ {
+  "t": 140.32399999999998,
+  "sfx": "riser",
+  "scene": "xianshan"
+ },
+ {
+  "t": 140.624,
+  "sfx": "braam",
+  "scene": "xianshan"
+ },
+ {
+  "t": 140.624,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "xianshan"
+ },
+ {
+  "t": 142.324,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 142.62400000000002,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 142.824,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 143.324,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 143.574,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 143.87400000000002,
+  "sfx": "hit",
+  "scene": "xianshan"
+ },
+ {
+  "t": 143.89400000000003,
+  "sfx": "boom",
+  "scene": "xianshan"
+ },
+ {
+  "t": 144.39400000000003,
+  "sfx": "score",
+  "name": "sparkle",
+  "scene": "xianshan"
+ },
+ {
+  "t": 144.79400000000004,
+  "sfx": "confetti",
+  "scene": "xianshan"
+ },
+ {
+  "t": 144.834,
+  "sfx": "swell",
+  "scene": "xianshan"
+ },
+ {
+  "t": 149.78799999999998,
+  "sfx": "whoosh",
+  "scene": "undead"
+ },
+ {
+  "t": 151.28799999999998,
+  "sfx": "shatter",
+  "scene": "undead"
+ },
+ {
+  "t": 151.28799999999998,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "undead"
+ },
+ {
+  "t": 163.644,
+  "sfx": "braam",
+  "scene": "undead"
+ },
+ {
+  "t": 163.94400000000002,
+  "sfx": "riser",
+  "scene": "undead"
+ },
+ {
+  "t": 169.424,
+  "sfx": "break",
+  "scene": "undead"
+ },
+ {
+  "t": 170.524,
+  "sfx": "break",
+  "scene": "undead"
+ },
+ {
+  "t": 170.924,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 171.424,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 171.524,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 171.924,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 172.01399999999998,
+  "sfx": "click",
+  "scene": "undead"
+ },
+ {
+  "t": 172.344,
+  "sfx": "click",
+  "scene": "undead"
+ },
+ {
+  "t": 172.424,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 172.67399999999998,
+  "sfx": "click",
+  "scene": "undead"
+ },
+ {
+  "t": 172.84400000000002,
+  "sfx": "pop",
+  "scene": "undead"
+ },
+ {
+  "t": 172.97400000000002,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 173.004,
+  "sfx": "click",
+  "scene": "undead"
+ },
+ {
+  "t": 173.01399999999998,
+  "sfx": "break",
+  "scene": "undead"
+ },
+ {
+  "t": 173.33399999999997,
+  "sfx": "click",
+  "scene": "undead"
+ },
+ {
+  "t": 173.524,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 173.664,
+  "sfx": "click",
+  "scene": "undead"
+ },
+ {
+  "t": 174.414,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 174.44400000000002,
+  "sfx": "pop",
+  "scene": "undead"
+ },
+ {
+  "t": 174.814,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 174.914,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 175.414,
+  "sfx": "hit",
+  "scene": "undead"
+ },
+ {
+  "t": 176.334,
+  "sfx": "pop",
+  "scene": "undead"
+ },
+ {
+  "t": 184.36199999999997,
+  "sfx": "rise",
+  "scene": "undead"
+ },
+ {
+  "t": 184.66199999999998,
+  "sfx": "boom",
+  "scene": "undead"
+ },
+ {
+  "t": 184.712,
+  "sfx": "shatter",
+  "scene": "undead"
+ },
+ {
+  "t": 185.26199999999997,
+  "sfx": "score",
+  "name": "finale",
+  "scene": "undead"
+ },
+ {
+  "t": 186.06199999999998,
+  "sfx": "confetti",
+  "scene": "undead"
+ },
+ {
+  "t": 190.385,
+  "sfx": "whoosh",
+  "scene": "drehmal"
+ },
+ {
+  "t": 191.885,
+  "sfx": "shatter",
+  "scene": "drehmal"
+ },
+ {
+  "t": 191.885,
+  "sfx": "score",
+  "name": "melody",
+  "scene": "drehmal"
+ },
+ {
+  "t": 192.08499999999998,
+  "sfx": "swell",
+  "scene": "drehmal"
+ },
+ {
+  "t": 199.26999999999998,
+  "sfx": "whoosh",
+  "scene": "drehmal"
+ },
+ {
+  "t": 202.29,
+  "sfx": "braam",
+  "scene": "drehmal"
+ },
+ {
+  "t": 202.29,
+  "sfx": "score",
+  "name": "mid",
+  "scene": "drehmal"
+ },
+ {
+  "t": 202.34,
+  "sfx": "break",
+  "scene": "drehmal"
+ },
+ {
+  "t": 202.99,
+  "sfx": "hit",
+  "scene": "drehmal"
+ },
+ {
+  "t": 203.34,
+  "sfx": "hit",
+  "scene": "drehmal"
+ },
+ {
+  "t": 203.54000000000002,
+  "sfx": "hit",
+  "scene": "drehmal"
+ },
+ {
+  "t": 204.09,
+  "sfx": "hit",
+  "scene": "drehmal"
+ },
+ {
+  "t": 204.29000000000002,
+  "sfx": "hit",
+  "scene": "drehmal"
+ },
+ {
+  "t": 204.69,
+  "sfx": "hit",
+  "scene": "drehmal"
+ },
+ {
+  "t": 204.71,
+  "sfx": "boom",
+  "scene": "drehmal"
+ },
+ {
+  "t": 205.61,
+  "sfx": "confetti",
+  "scene": "drehmal"
+ },
+ {
+  "t": 207.29166666666666,
+  "sfx": "rise",
+  "scene": "drehmal"
+ },
+ {
+  "t": 207.69166666666666,
+  "sfx": "equip",
+  "scene": "drehmal"
+ },
+ {
+  "t": 207.79166666666666,
+  "sfx": "score",
+  "name": "sparkle",
+  "scene": "drehmal"
+ },
+ {
+  "t": 209.09166666666667,
+  "sfx": "chest",
+  "scene": "drehmal"
+ },
+ {
+  "t": 227.369,
+  "sfx": "shatter",
+  "scene": "finale"
+ },
+ {
+  "t": 227.369,
+  "sfx": "score",
+  "name": "finale",
+  "scene": "finale"
+ },
+ {
+  "t": 227.569,
+  "sfx": "swell",
+  "scene": "finale"
+ },
+ {
+  "t": 227.669,
+  "sfx": "ding",
+  "scene": "finale"
+ },
+ {
+  "t": 227.84900000000002,
+  "sfx": "ding",
+  "scene": "finale"
+ },
+ {
+  "t": 228.02900000000002,
+  "sfx": "ding",
+  "scene": "finale"
+ },
+ {
+  "t": 228.209,
+  "sfx": "ding",
+  "scene": "finale"
+ },
+ {
+  "t": 228.389,
+  "sfx": "ding",
+  "scene": "finale"
+ },
+ {
+  "t": 238.59400000000002,
+  "sfx": "rise",
+  "scene": "finale"
+ }
+]
