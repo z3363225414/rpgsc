@@ -7,7 +7,11 @@
 
 - `tools/`、`ep07-rpgmaps/{index.html,src,vendor,assets/fonts,assets/voice}` 复制自 EP06（`z3363225414/rpg`，提交 4a6278c）。
 - `src/scenes.js`、`src/rpg.js` 现在还是 EP06 的，要换成本期的关卡模块（`src/levels/*.js`）和场景（`src/scenes/*.js`）。
-- 字体是按 EP06 的字裁剪的；源字体 `/home/user/fontsrc` 在新容器里没有，裁剪前要重新准备（见计划 Task 11）。
+- 字体已按本期的字重新裁剪（`tools/subset_font.py` 现在递归扫描 `src/**`）。源字体在新容器里要重新准备（GitHub 网页 / raw 被代理拦，下面两条能用）：
+  `npm pack @expo-google-fonts/noto-sans-sc@0.4.4 @expo-google-fonts/noto-serif-sc@0.4.4`（解开后在 package/<字重>/ 下）；
+  像素字体：`git ls-remote --tags https://github.com/TakWolf/fusion-pixel-font` 取最新 tag，下载 `releases/download/<tag>/fusion-pixel-font-12px-proportional-ttf-v<tag>.zip`；
+  按 `NotoSansSC-{Medium,Bold,Black}.otf`、`NotoSerifSC-{SemiBold,Black}.otf` 的名字软链接到 `/home/user/fontsrc`，再
+  `python3 tools/subset_font.py ep07-rpgmaps --pixel /home/user/fontsrc/fusion-pixel.ttf --noto /home/user/fontsrc --serif /home/user/fontsrc`。
 
 ## 进度
 
