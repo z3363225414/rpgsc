@@ -138,7 +138,7 @@
             8,
             9
           ],
-          "take": 1,
+          "take": 2,
           "candidates": 8
         },
         {
@@ -203,8 +203,9 @@
           "facts": [
             12
           ],
-          "take": 1,
-          "candidates": 8
+          "take": 2,
+          "candidates": 8,
+          "say_qwen": "按百科的介绍，《盘灵古域》有五大种族，三大职业，四大副本。"
         },
         {
           "id": "X03",
