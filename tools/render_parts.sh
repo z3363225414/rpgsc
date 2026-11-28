@@ -55,7 +55,8 @@ if [ -n "${PARTS:-}" ]; then echo "parts $PARTS done"; exit 0; fi
 list="$EP/out/parts/list.txt"
 : > "$list"
 for ((i = 0; i < N; i++)); do printf "file 'part%03d.mp4'\n" "$i" >> "$list"; done
-ffmpeg -y -loglevel error -f concat -safe 0 -i "$list" -i "$EP/assets/audio/mix.m4a" \
-  -map 0:v -map 1:a -c:v copy -c:a copy -movflags +faststart -shortest "$EP/out/$EP-1080p.mp4"
+# EP07：先拼成一整条（只有画面，放在 out/parts 里不进仓库），再按章节切成几段、各自两遍编码、配上音轨（tools/split_chapters.sh）
+ffmpeg -y -loglevel error -f concat -safe 0 -i "$list" -c:v copy "$EP/out/parts/full-video.mp4"
 rm -f "$list"
-echo "done: $EP/out/$EP-1080p.mp4"
+tools/split_chapters.sh "$EP"
+echo "done: $EP/out/$EP-1080p120-第*段.mp4"
