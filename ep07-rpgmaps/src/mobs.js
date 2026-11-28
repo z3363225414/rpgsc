@@ -58,6 +58,17 @@ function makeBeast(o = {}) {
 export function makeMob(kind) {
   if (kind === 'beast') { const P = makeBeast(); P.base = '#e8ecf2'; P.s0 = P.group.scale.x; return P; }
   let P;
+  if (kind === 'golem') {
+    // EP07：神殿的石像守卫——灰石身子、青色发光的眼睛和胸口符文、石块肩甲（原创造型）
+    P = makePlayer({ skin: { skin: '#8a8a86', hair: '#6a6a66', eye: '#5ff0ff', shirt: '#7a7a76', pants: '#6a6a66', shoes: '#5a5a56', seed: 41 } });
+    const rock = lam('#9a9890'), rune = glowMat('#5ff0ff');
+    eyes(P, '#5ff0ff', 4.4, 1.7);
+    for (const [arm, sd] of [[P.armR, -1], [P.armL, 1]]) box(arm, 6, 4, 6, 0.6 * sd, 1.4, 0, rock);
+    box(P.body, 2, 5, 0.4, 0, 19, 2.2, rune); box(P.body, 5, 1.4, 0.4, 0, 19.6, 2.2, rune);
+    box(P.head, 9, 2, 9, 0, 8.6, 0, rock);
+    P.group.scale.setScalar(2.1);
+    P.base = '#ffffff'; P.s0 = P.group.scale.x; return P;
+  }
   if (kind === 'spider') { P = makeSpider(); P.base = '#2a2228'; P.s0 = P.group.scale.x; return P; }
   if (kind === 'whiteeye') {
     // EP07：大宅之主——深色衣服的人形，一双发白光的眼睛，周围一圈暗影（原创造型）

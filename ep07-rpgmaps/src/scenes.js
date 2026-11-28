@@ -13,9 +13,11 @@ import * as XS from './levels/xianshan.js';
 import { scene as xianshanScene } from './scenes/xianshan.js';
 import * as UD from './levels/undead.js';
 import { scene as undeadScene } from './scenes/undead.js';
+import * as DR from './levels/drehmal.js';
+import { scene as drehmalScene } from './scenes/drehmal.js';
 
 export const SCENES = { open: openScene, hub: hubScene };
-const LEVELS = { mansion: { scene: mansionScene, mod: MAN }, ctm: { scene: ctmScene, mod: CTM }, xianshan: { scene: xianshanScene, mod: XS }, undead: { scene: undeadScene, mod: UD } };          // id → { scene, mod }（关卡做好一个注册一个）
+const LEVELS = { mansion: { scene: mansionScene, mod: MAN }, ctm: { scene: ctmScene, mod: CTM }, xianshan: { scene: xianshanScene, mod: XS }, undead: { scene: undeadScene, mod: UD }, drehmal: { scene: drehmalScene, mod: DR } };          // id → { scene, mod }（关卡做好一个注册一个）
 for (const [id, v] of Object.entries(LEVELS)) SCENES[id] = v.scene;
 
 // 还没做的关：整段先用大厅的转场镜头占位

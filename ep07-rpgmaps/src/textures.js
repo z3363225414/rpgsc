@@ -494,6 +494,8 @@ export const SPRITE_PAL = {
   sword_iron: { a: '#2a2a36', w: '#ffffff', l: '#c8d3db', g: '#c9a227', k: '#6b4a2b' },
   sword_diamond: { a: '#12615b', w: '#e8fffd', l: '#5fe8de', g: '#c9a227', k: '#6b4a2b' },
   sword_jade: { a: '#0b3d24', w: '#eafff2', l: '#3fd98a', g: '#ffd36a', k: '#8a1f1f' },
+  sword_sun: { a: '#7a4a08', w: '#fffbe8', l: '#ffcf40', g: '#ff8a20', k: '#5a2a8a' },          // EP07：Drehmal 那一关的传说级武器（金色）
+  sword_glow: { a: '#6a5a20', w: '#ffffff', l: '#fff0b0', g: '#ffd36a', k: '#3a6aa0' },         // EP07：亡灵那一关的辉光剑
   sword_dark: { a: '#12081c', w: '#f0d8ff', l: '#7a3ab0', g: '#ff3a3a', k: '#2a1a0a' },
   pickaxe_iron: { a: '#3a3a44', w: '#d8dde2', k: '#7a5230' },
   pickaxe_diamond: { a: '#1d4f4b', w: '#7fe9df', k: '#7a5230' },
