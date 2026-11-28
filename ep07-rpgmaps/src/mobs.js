@@ -35,7 +35,28 @@ function makeSpider() {
   return { group: root, head, body, armR, armL, legR, legL, material: shared, hold() {}, pose() { return this; } };
 }
 
+// EP07：白虎之影（四足兽：白身黑纹、青色发光的眼睛、长尾巴；原创造型）。前腿挂在 armR / armL，后腿挂在 legR / legL，poseAgent 直接能用。
+function makeBeast(o = {}) {
+  const base = o.color || '#e8ecf2', stripe = o.stripe || '#2a2e3a';
+  const mat = new THREE.MeshLambertMaterial({ color: base }), dark = lam(stripe);
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const piv = (x, y, z) => { const p = new THREE.Group(); p.position.set(x * PX, y * PX, z * PX); body.add(p); return p; };
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(10 * PX, 10 * PX, 22 * PX), mat); torso.position.set(0, 15 * PX, 0); torso.castShadow = true; body.add(torso);
+  for (const z of [-7, -2, 3, 8]) box(body, 10.4, 1.4, 2, 0, 19.5, z, dark);
+  const head = piv(0, 18, 11);
+  const hm = new THREE.Mesh(new THREE.BoxGeometry(10 * PX, 9 * PX, 9 * PX), mat); hm.position.set(0, 1 * PX, 4 * PX); hm.castShadow = true; head.add(hm);
+  box(head, 6, 4, 4, 0, -1, 10, mat); box(head, 2.4, 2.4, 1, -3.2, 6, 2, dark); box(head, 2.4, 2.4, 1, 3.2, 6, 2, dark);
+  box(head, 10.4, 1.2, 1, 0, 4, 8.6, dark);
+  const eg = glowMat(o.eye || '#5ff0ff'); box(head, 2, 1.2, 0.3, -2.4, 2.4, 8.7, eg); box(head, 2, 1.2, 0.3, 2.4, 2.4, 8.7, eg);
+  const leg = (x, z) => { const p = piv(x, 10, z); const m = new THREE.Mesh(new THREE.BoxGeometry(4 * PX, 10 * PX, 4 * PX), mat); m.position.y = -5 * PX; m.castShadow = true; p.add(m); box(p, 4.4, 1.2, 4.4, 0, -6, 0, dark); return p; };
+  const armR = leg(-3.5, 8), armL = leg(3.5, 8), legR = leg(-3.5, -8), legL = leg(3.5, -8);
+  const tail = new THREE.Group(); tail.position.set(0, 18 * PX, -11 * PX); body.add(tail); box(tail, 2, 2, 12, 0, 0, -6, mat); tail.rotation.x = -0.5;
+  root.scale.setScalar(o.scale || 1.7);
+  return { group: root, head, body, armR, armL, legR, legL, tail, material: mat, hold() {}, pose() { return this; } };
+}
+
 export function makeMob(kind) {
+  if (kind === 'beast') { const P = makeBeast(); P.base = '#e8ecf2'; P.s0 = P.group.scale.x; return P; }
   let P;
   if (kind === 'spider') { P = makeSpider(); P.base = '#2a2228'; P.s0 = P.group.scale.x; return P; }
   if (kind === 'whiteeye') {
