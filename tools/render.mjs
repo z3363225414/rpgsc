@@ -99,17 +99,19 @@ try {
     // EP07：按 120 帧采样（成片的帧率），另外报角加速度（120 帧下忽快忽慢的转头最显眼）
     const HZ = 120;
     const rows = await page.evaluate(([d, hz]) => { const out = []; for (let t = 0; t < d; t += 1 / hz) out.push([t, ...window.__camProbe(t)]); return out; }, [tl.duration, HZ]);
+    // 角速度按带方向的向量算（Δyaw·cos(pitch)、Δpitch），角加速度 = 相邻两帧角速度向量之差：左右来回的抖动也量得出来
     const sp = [];
     for (let i = 1; i < rows.length; i++) {
       const [t, x, y, z, yw, pt] = rows[i], [, x0, y0, z0, yw0, pt0] = rows[i - 1];
       let dy = yw - yw0; while (dy > Math.PI) dy -= 2 * Math.PI; while (dy < -Math.PI) dy += 2 * Math.PI;
-      const jump = Math.hypot(x - x0, z - z0) * HZ > 30;          // 换场景 / 传送，不算
-      sp.push({ t: +t.toFixed(3), turn: jump ? 0 : Math.hypot(dy, pt - pt0) * HZ * 180 / Math.PI, move: jump ? 0 : +(Math.hypot(x - x0, z - z0) * HZ).toFixed(1) });
+      const jump = Math.hypot(x - x0, y - y0, z - z0) * HZ > 30;          // 换场景 / 切镜头，不算
+      const wv = [dy * Math.cos(pt) * HZ * 180 / Math.PI, (pt - pt0) * HZ * 180 / Math.PI];
+      sp.push({ t: +t.toFixed(3), jump, wv, turn: jump ? 0 : Math.hypot(...wv), move: jump ? 0 : +(Math.hypot(x - x0, z - z0) * HZ).toFixed(1) });
     }
     const acc = [];
-    for (let i = 2; i < sp.length; i++) if (sp[i].turn && sp[i - 1].turn) acc.push({ t: sp[i].t.toFixed(2), a: Math.round((sp[i].turn - sp[i - 1].turn) * HZ) });
+    for (let i = 1; i < sp.length; i++) if (!sp[i].jump && !sp[i - 1].jump) acc.push({ t: sp[i].t.toFixed(2), a: Math.round(Math.hypot(sp[i].wv[0] - sp[i - 1].wv[0], sp[i].wv[1] - sp[i - 1].wv[1]) * HZ) });
     for (const r of sp) r.turn = Math.round(r.turn);
-    console.log('max angular accel (deg/s^2):', acc.slice().sort((a, b) => Math.abs(b.a) - Math.abs(a.a)).slice(0, 6).map(r => `${r.t}s ${r.a}`).join(', '));
+    console.log('max angular accel (deg/s^2):', acc.slice().sort((a, b) => b.a - a.a).slice(0, 10).map(r => `${r.t}s ${r.a}`).join(', '));
     console.log('fastest turns (deg/s):', sp.slice().sort((a, b) => b.turn - a.turn).slice(0, 8).map(r => `${r.t}s ${r.turn}`).join(', '));
     console.log('fastest moves (blocks/s):', sp.slice().sort((a, b) => b.move - a.move).slice(0, 8).map(r => `${r.t}s ${r.move}`).join(', '));
   } else if (mode === 'cues') {

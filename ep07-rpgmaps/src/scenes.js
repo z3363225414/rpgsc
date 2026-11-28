@@ -99,9 +99,12 @@ SCENES.__cover43 = {
   },
 };
 
-// 检查用：镜头在哪（render.mjs probe）
+// 检查用：镜头在哪（render.mjs probe）——读这一帧实际渲染用的相机（第一人称、过场、飞越、转场镜头、镜头抖动都算）
+import * as THREE from 'three';
+const _d = new THREE.Vector3(), _p = new THREE.Vector3();
 window.__camProbe = t => {
   const s = TL.scenes.find(x => t >= x.start && t < x.end) || TL.scenes[TL.scenes.length - 1];
-  const mod = (LEVELS[s.id] && LEVELS[s.id].mod) || H2;
-  const q = sample(levelSim(mod).me, t); return [q.x, q.y + q.eye, q.z, q.yaw, q.pitch];
+  const st = SCENES[s.id].frame(t, s); st.camera.updateMatrixWorld();
+  st.camera.getWorldPosition(_p); st.camera.getWorldDirection(_d);
+  return [_p.x, _p.y, _p.z, Math.atan2(_d.x, -_d.z), Math.asin(Math.max(-1, Math.min(1, _d.y)))];
 };
