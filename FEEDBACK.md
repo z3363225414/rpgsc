@@ -330,5 +330,5 @@
 ## 2026-11-29 用户：从 GitHub 下分段自己合成，总是字幕和人声对不上
 
 - 原因：① 旧版每段音频各自编码，拼接时每个接缝累积几十毫秒（已改为从整条混音原样切开，接缝 0 ms）；② 开场字幕画在黑边里被裁（已抬到黑边上方）；③ 剪辑软件里再导入整条 `.srt` 会和烧进画面的字幕叠成两层、错位。
-- 做法：每期成片除了分段，另在 GitHub Releases 放一份拼好的整条 mp4 + 整条 srt（不进仓库，不受 90 MB 限制）；out/ 里放 `合并成整条.bat` / `.command`（`tools/make_join_helpers.sh` 生成）。
+- 做法：会话不能直接建 Release（403），改为仓库里放手动触发的 Actions 工作流 `.github/workflows/full-video.yml`（用户点 Run workflow → 拼好的整条 mp4 + 整条 srt 发到 Releases，不受 90 MB 限制）；out/ 里放 `合并成整条.bat` / `.command`（`tools/make_join_helpers.sh` 生成）。
 - 自查：发布前用合并脚本实际拼一遍，`chapter_audio.py` 的方法量每个接缝（必须 0 ms），帧数等于时间线帧数。

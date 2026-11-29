@@ -21,7 +21,7 @@
 
 ### 想要一整条？三种办法（从简单到麻烦）
 
-1. **直接下载整条**（不用合并）：[Releases → EP07 完整版](https://github.com/z3363225414/rpgsc/releases/tag/ep07-full)，里面有拼好的 `ep07-rpgmaps-1080p120-完整.mp4`（约 394 MB）和 `ep07-rpgmaps-1080p120-完整.srt`。
+1. **让 GitHub 替你拼**（不用装任何东西）：仓库页面 → **Actions** → 左边"整条成片（拼好放到 Releases）"→ **Run workflow**（期目录填 `ep07-rpgmaps`）。几分钟后 **Releases** 里出现 `ep07-rpgmaps-full`，直接下载拼好的 `ep07-rpgmaps-1080p120-完整.mp4`（约 394 MB）和整条字幕。
 2. **双击合并**：把 5 段 mp4 和 `合并成整条.bat`（Windows）或 `合并成整条.command`（Mac）下载到同一个文件夹，双击它（要装 ffmpeg）。几秒钟就好，不重新编码，音画和原片一模一样。
 3. **剪辑软件**：5 段按顺序首尾相接放到时间线上即可（每段的声音已经从整条音轨原样切开，接缝 0 毫秒）。**字幕不要再另外导入**——字幕已经烧在画面里；导入 `.srt` 会多出一层。
 
