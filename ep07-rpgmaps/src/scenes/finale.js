@@ -16,6 +16,8 @@ export const CREDITS = [
 
 export const finaleScene = {
   trans: 'cut', bars: () => 0.7, tone: false, glow: 0.16, satGuard: false, look: () => 'contrast(1.05)',
+  // 2026-11-29 修：有宽银幕黑边的场景字幕也抬高 120（以前贴在最底下 1016 像素、压在黑边里，手机铺满屏幕时被裁掉——用户反馈“人声 10 秒就响了，字幕 13 秒才出来”）
+  subLift: () => 120,
   bloom: () => ({ strength: 0.55, radius: 0.5, threshold: 0.82 }),
   frame(t, s) {
     const S = hubWorld(), st = S.st;
