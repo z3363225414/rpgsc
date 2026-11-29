@@ -60,3 +60,10 @@ curl -LO $R/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.tar.bz
 ```
 
 渲染需要 playwright 和 Chromium（云端容器里已经预装）。
+
+## 2026-11-29 修复（分支 `fix/ep07-chapter-audio-sync`，已合进 main `d8d6645`）
+
+- [x] 分段拼接后字幕和旁白对不上：每段音轨改为从整条 `mix.m4a` 原样切开（`tools/chapter_audio.py`），直接拼接接缝 0 ms；每段一份 srt；整条字幕改名 `-完整.srt`
+- [x] 第 1 段"人声 10 秒、字幕 13 秒"：开场 / 片尾字幕画在下黑边里被裁 → `subLift: () => 120`，重渲 9.43–11.8 秒和 228.08–241.0 秒的帧替换进第 1、5 段（帧数 29776 不变，接缝无跳变）
+- [x] 合并更方便：out/ 里 `合并成整条.bat` / `.command`（实拼验证：29776 帧、每个接缝 0 ms）；Actions 手动工作流 `full-video.yml` 拼好发 Releases（会话本身不能建 Release）
+- [ ] 等用户回听确认（无需再做什么）
